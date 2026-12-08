@@ -7,6 +7,150 @@ The format is based on
 and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.35.1](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/compare/v0.35.0...v0.35.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* add moved block for serverless_connector ([#512](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/issues/512)) ([2840607](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/commit/284060775839df68c1db403790b3422fe5ab2123))
+
+## [0.35.0](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/compare/v0.34.2...v0.35.0) (2026-12-04)
+
+
+### Features
+
+* **deps:** Update main module and sub modules to Terraform Google Provider v8 ([#511](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/issues/511)) ([8f03dda](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/commit/8f03ddaa9c6edc3e1203f7ba3be7eb7e7117d492))
+
+
+### Bug Fixes
+
+* **job-exec:** only read google_client_config when exec is enabled ([#508](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/issues/508)) ([4af0fec](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/commit/4af0fec6b0115f23a7b87fb79e891331112be24a))
+* populate null defaultValue in cloud-run-job blueprint metadata ([#500](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/issues/500)) ([4ce640a](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/commit/4ce640a2a519fc9a2ca8bd3da9d8cf58574e0987))
+
+## [0.34.2](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/compare/v0.34.1...v0.34.2) (2026-10-05)
+
+
+### Bug Fixes
+
+* populate null defaultValue in v2 blueprint metadata ([#498](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/issues/498)) ([e3cda6a](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/commit/e3cda6a390d3ef5c6687867ee23010ebc91eaf35))
+
+## [0.34.1](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/compare/v0.34.0...v0.34.1) (2026-09-29)
+
+
+### Bug Fixes
+
+* add location back to apphub_service_uri output ([#494](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/issues/494)) ([681000d](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/commit/681000d58cfdff3a747c61bfb2a82d2b0b524a4c))
+* Increase polling attempts for job success check ([#497](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/issues/497)) ([2963ba5](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/commit/2963ba5680b3cee9a40e65f628a5834953732b68))
+
+## [0.34.0](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/compare/v0.33.0...v0.34.0) (2026-09-07)
+
+
+### ⚠ BREAKING CHANGES
+
+* updating secure blueprint to cloud run v2 ([#439](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/issues/439))
+
+### Features
+
+* add connection with Valkey Cluster ([#490](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/issues/490)) ([048661d](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/commit/048661d9c968f0627bc08dacfdc7341efc493524))
+* updating secure blueprint to cloud run v2 ([#439](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/issues/439)) ([604dfb3](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/commit/604dfb39b88ef032c824647f2de39e9a1321b08c))
+
+## [0.33.0](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/compare/v0.32.0...v0.33.0) (2026-06-11)
+
+
+### Features
+
+* add connection with dataproc-cluster ([#480](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/issues/480)) ([1622c4a](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/commit/1622c4a66825c60f99c517a6a590cf48fde04071))
+
+## [0.32.0](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/compare/v0.31.0...v0.32.0) (2026-05-21)
+
+
+### Features
+
+* Add missing resource connections for Cloud Run Job ([#472](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/issues/472)) ([5312b3e](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/commit/5312b3e9cc8fdfe00ea2401cdd51c936df7e70d1))
+
+## [0.31.0](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/compare/v0.30.0...v0.31.0) (2026-05-20)
+
+
+### ⚠ BREAKING CHANGES
+
+* update prometheus sidecar image to version 1.8.0 ([#474](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/issues/474))
+
+### Bug Fixes
+
+* update prometheus sidecar image to version 1.8.0 ([#474](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/issues/474)) ([761b955](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/commit/761b95523e0da7bbf8601a97933d9b3e5835b610))
+
+## [0.30.0](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/compare/v0.29.0...v0.30.0) (2026-05-13)
+
+
+### ⚠ BREAKING CHANGES
+
+* update prometheus sidecar image to latest ([#468](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/issues/468))
+
+### Bug Fixes
+
+* Change default value of vpc_access.egress ([#470](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/issues/470)) ([b0ef6c2](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/commit/b0ef6c26df27223166265a9e8a3cceb3c93c8786))
+* update prometheus sidecar image to latest ([#468](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/issues/468)) ([6a9de7b](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/commit/6a9de7ba697a25837e86a33bfe7d6f45beb6eda8))
+
+## [0.29.0](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/compare/v0.28.0...v0.29.0) (2026-04-29)
+
+
+### Features
+
+* Add missing Model Armor Template connection for Cloud Run ([#465](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/issues/465)) ([75015ae](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/commit/75015ae6197f5ce85d64f5d07b983277108322df))
+
+## [0.28.0](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/compare/v0.27.0...v0.28.0) (2026-04-28)
+
+
+### Features
+
+* Add missing Agent Engine connection for Cloud Run ([#463](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/issues/463)) ([47af05a](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/commit/47af05a4f3bfd202df845971eb7b2ebc325bcd16))
+
+## [0.27.0](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/compare/v0.26.1...v0.27.0) (2026-04-22)
+
+
+### ⚠ BREAKING CHANGES
+
+* bump modules and submodules to google provider v7 ([#460](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/issues/460))
+
+### Bug Fixes
+
+* bump modules and submodules to google provider v7 ([#460](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/issues/460)) ([5bd415b](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/commit/5bd415b08a3e5654eca580fd80fbf5fa9329c4c0))
+
+## [0.26.1](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/compare/v0.26.0...v0.26.1) (2026-03-26)
+
+
+### Bug Fixes
+
+* update cloud run metadata to add gcs volume mount ([#457](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/issues/457)) ([3faff84](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/commit/3faff8430d6f62f341e304cd29152176db0adba5))
+
+## [0.26.0](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/compare/v0.25.2...v0.26.0) (2026-03-25)
+
+
+### Features
+
+* Add missing vpc connection for Cloud Run ([#455](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/issues/455)) ([7b7a4c7](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/commit/7b7a4c7adef5ce6315ff1d09337dd832e542fcb2))
+
+## [0.25.2](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/compare/v0.25.1...v0.25.2) (2026-03-25)
+
+
+### Bug Fixes
+
+* update metadata for gcs connection for volumes ([f67da1c](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/commit/f67da1caed6f5ba99537cf663356e6b5c0144e04))
+
+## [0.25.1](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/compare/v0.25.0...v0.25.1) (2026-03-18)
+
+
+### Bug Fixes
+
+* Add artifactregistry.reader iam role for v2 module ([#448](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/issues/448)) ([f3c30fe](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/commit/f3c30feb381ecfb70bf09fa30f95beed280a923e))
+
+## [0.25.0](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/compare/v0.24.0...v0.25.0) (2026-02-12)
+
+
+### Features
+
+* adding cloud-run connection with document-ai ([#442](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/issues/442)) ([7cd424a](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/commit/7cd424a6ef1eb08281ebe15c1769bfd01eb4a915))
+
 ## [0.24.0](https://github.com/GoogleCloudPlatform/terraform-google-cloud-run/compare/v0.23.0...v0.24.0) (2026-02-02)
 
 

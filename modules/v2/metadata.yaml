@@ -1,4 +1,4 @@
-# Copyright 2025 Google LLC
+# Copyright 2026 Google LLC
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -25,7 +25,7 @@ spec:
       repo: https://github.com/GoogleCloudPlatform/terraform-google-cloud-run.git
       sourceType: git
       dir: /modules/v2
-    version: 0.24.0
+    version: 0.35.1
     actuationTool:
       flavor: Terraform
       version: ">= 1.3"
@@ -150,9 +150,15 @@ spec:
         connections:
           - source:
               source: github.com/terraform-google-modules/terraform-google-memorystore//modules/redis-cluster
-              version: ">= 12.0"
+              version: ">= 15.1.0"
             spec:
               outputExpr: "{\"REDIS_CLUSTER_HOST\": env_vars.REDIS_CLUSTER_HOST, \"REDIS_CLUSTER_PORT\": env_vars.REDIS_CLUSTER_PORT}"
+              inputPath: env_vars
+          - source:
+              source: github.com/terraform-google-modules/terraform-google-memorystore//modules/valkey
+              version: ">= 16.2.0"
+            spec:
+              outputExpr: "{\"VALKEY_HOST\": env_vars.VALKEY_HOST, \"VALKEY_PORT\": env_vars.VALKEY_PORT}"
               inputPath: env_vars
           - source:
               source: github.com/terraform-google-modules/terraform-google-memorystore
@@ -262,6 +268,42 @@ spec:
             spec:
               outputExpr: "{\"name\": \"cloudsql\", \"mount_path\": \"/cloudsql\"}"
               inputPath: volume_mounts
+          - source:
+              source: github.com/terraform-google-modules/terraform-google-cloud-storage//modules/simple_bucket
+              version: ">= 8.0"
+            spec:
+              outputExpr: "{\"name\": \"gcs-bucket-vol\", \"mount_path\": \"/gcs-bucket-vol\"}"
+              inputPath: volume_mounts
+          - source:
+              source: github.com/GoogleCloudPlatform/terraform-google-document-ai
+              version: ">= 0.0.1"
+            spec:
+              outputExpr: "{\"DOCUMENT_AI_PROCESSOR_ID\": processor_id}"
+              inputPath: env_vars
+          - source:
+              source: github.com/GoogleCloudPlatform/terraform-google-vertex-ai//modules/agent-engine-nightly
+              version: ">= 5.3.2"
+            spec:
+              outputExpr: "{\"VERTEX_AI_AGENT_ENGINE_URL\": reasoning_engine_url}"
+              inputPath: env_vars
+          - source:
+              source: github.com/GoogleCloudPlatform/terraform-google-vertex-ai//modules/agent-engine
+              version: ">= 5.3.2"
+            spec:
+              outputExpr: "{\"VERTEX_AI_AGENT_ENGINE_URL\": reasoning_engine_url}"
+              inputPath: env_vars
+          - source:
+              source: github.com/GoogleCloudPlatform/terraform-google-vertex-ai//modules/model-armor-template
+              version: v5.2.0
+            spec:
+              outputExpr: "{\"MODEL_ARMOR_TEMPLATE_ID\": template_id}"
+              inputPath: env_vars
+          - source:
+              source: github.com/GoogleCloudPlatform/terraform-google-dataproc
+              version: ">= 0.0.1"
+            spec:
+              outputExpr: "{\"DATAPROC_CLUSTER_ID\": cluster_id}"
+              inputPath: env_vars
       - name: node_selector
         description: Node Selector describes the hardware requirements of the GPU resource. [More info](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/cloud_run_v2_service#nested_template_node_selector).
         varType: |-
@@ -302,8 +344,13 @@ spec:
             spec:
               outputExpr: "[\"roles/redis.editor\"]"
           - source:
+              source: github.com/terraform-google-modules/terraform-google-memorystore//modules/valkey
+              version: ">= 16.2.0"
+            spec:
+              outputExpr: "[\"roles/memorystore.dbConnectionUser\"]"
+          - source:
               source: github.com/terraform-google-modules/terraform-google-memorystore//modules/redis-cluster
-              version: ">= 12.0"
+              version: ">= 15.1.0"
             spec:
               outputExpr: "[\"roles/redis.dbConnectionUser\"]"
           - source:
@@ -371,6 +418,31 @@ spec:
               version: ">= 4.1.1"
             spec:
               outputExpr: "[\"roles/cloudkms.cryptoKeyEncrypterDecrypter\"]"
+          - source:
+              source: github.com/GoogleCloudPlatform/terraform-google-document-ai
+              version: ">= 0.0.1"
+            spec:
+              outputExpr: "[\"roles/documentai.admin\"]"
+          - source:
+              source: github.com/GoogleCloudPlatform/terraform-google-vertex-ai//modules/agent-engine-nightly
+              version: ">= 5.3.2"
+            spec:
+              outputExpr: "[\"roles/aiplatform.user\"]"
+          - source:
+              source: github.com/GoogleCloudPlatform/terraform-google-vertex-ai//modules/agent-engine
+              version: ">= 5.3.2"
+            spec:
+              outputExpr: "[\"roles/aiplatform.user\"]"
+          - source:
+              source: github.com/GoogleCloudPlatform/terraform-google-vertex-ai//modules/model-armor-template
+              version: v5.2.0
+            spec:
+              outputExpr: "[\"roles/modelarmor.viewer\"]"
+          - source:
+              source: github.com/GoogleCloudPlatform/terraform-google-dataproc
+              version: ">= 0.0.1"
+            spec:
+              outputExpr: "[\"roles/dataproc.admin\"]"
       - name: ingress
         description: Restricts network access to your Cloud Run service
         varType: string
@@ -402,6 +474,18 @@ spec:
             spec:
               outputExpr: connector_ids
               inputPath: connector
+          - source:
+              source: github.com/terraform-google-modules/terraform-google-network
+              version: ">= 16.0.1"
+            spec:
+              outputExpr: network_name
+              inputPath: network_interfaces.network
+          - source:
+              source: github.com/terraform-google-modules/terraform-google-network
+              version: ">= 16.0.1"
+            spec:
+              outputExpr: subnets_names[0]
+              inputPath: network_interfaces.subnetwork
       - name: cloud_run_deletion_protection
         description: This field prevents Terraform from destroying or recreating the Cloud Run jobs and services
         varType: bool
@@ -459,8 +543,7 @@ spec:
               source: github.com/terraform-google-modules/terraform-google-cloud-storage//modules/simple_bucket
               version: ">= 8.0"
             spec:
-              outputExpr: name
-              inputPath: gcs.bucket
+              outputExpr: "{\"name\": \"gcs-bucket-vol\", \"gcs\": { \"bucket\": name}}"
           - source:
               source: github.com/GoogleCloudPlatform/terraform-google-cloud-filestore
               version: ">= 0.1.0"
@@ -568,6 +651,26 @@ spec:
         description: The sandbox environment to host this Revision.
         varType: string
         defaultValue: EXECUTION_ENVIRONMENT_GEN2
+      - name: verified_domain_name
+        description: List of custom Domain Name.
+        varType: list(string)
+        defaultValue: []
+      - name: certificate_mode
+        description: The mode of the certificate (NONE or AUTOMATIC).
+        varType: string
+        defaultValue: NONE
+      - name: force_override
+        description: Option to force override existing mapping.
+        varType: bool
+        defaultValue: false
+      - name: domain_map_labels
+        description: A set of key/value label pairs to assign to the Domain mapping.
+        varType: map(string)
+        defaultValue: {}
+      - name: domain_map_annotations
+        description: Annotations to the domain map.
+        varType: map(string)
+        defaultValue: {}
     outputs:
       - name: apphub_service_uri
         description: Service URI in CAIS style to be used by Apphub.
@@ -579,6 +682,10 @@ spec:
       - name: creator
         description: Email address of the authenticated creator.
         type: string
+      - name: domain_map_id
+        description: Unique Identifier for the created domain map
+      - name: domain_map_status
+        description: Status of Domain mapping
       - name: effective_annotations
         description: All of annotations (key/value pairs) present on the resource in GCP, including the annotations configured through Terraform, other clients and services.
         type:
@@ -602,6 +709,8 @@ spec:
       - name: project_id
         description: Google Cloud project in which the service was created
         type: string
+      - name: revision
+        description: Deployed revision for the service (Full Resource Name)
       - name: service_account_id
         description: Service account id and email
         type:
@@ -610,14 +719,18 @@ spec:
             id: string
             member: string
       - name: service_id
-        description: Unique Identifier for the created service with format projects/{{project}}/locations/{{location}}/services/{{name}}
+        description: Unique Identifier for the created service
         type: string
       - name: service_name
         description: Name of the created service
         type: string
+      - name: service_status
+        description: Status of the created service
       - name: service_uri
         description: The main URI in which this Service is serving traffic.
         type: string
+      - name: service_url
+        description: The URL on which the deployed service is available
       - name: traffic_statuses
         description: Detailed status information for corresponding traffic targets.
         type:
@@ -632,13 +745,14 @@ spec:
     roles:
       - level: Project
         roles:
+          - roles/resourcemanager.projectIamAdmin
+          - roles/compute.viewer
+          - roles/iap.admin
+          - roles/artifactregistry.reader
           - roles/run.admin
           - roles/iam.serviceAccountAdmin
           - roles/iam.serviceAccountUser
           - roles/serviceusage.serviceUsageViewer
-          - roles/resourcemanager.projectIamAdmin
-          - roles/compute.viewer
-          - roles/iap.admin
     services:
       - cloudresourcemanager.googleapis.com
       - compute.googleapis.com
@@ -650,6 +764,6 @@ spec:
       - storage-api.googleapis.com
     providerVersions:
       - source: hashicorp/google
-        version: ">= 6, < 7"
+        version: ">= 6, < 9"
       - source: hashicorp/google-beta
-        version: ">= 6, < 7"
+        version: ">= 6, < 9"
